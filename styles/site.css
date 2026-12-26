@@ -100,6 +100,7 @@ header p.lead {
 
 .navbar-link:hover,
 .navbar-link:focus-visible,
+.navbar-link--active,
 .navbar-link[aria-expanded="true"] {
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 14%, var(--surface));
@@ -358,6 +359,137 @@ header p.lead {
   color: var(--muted);
   width: 26%;
   white-space: nowrap;
+}
+
+/* Blog index & article prose */
+.back-link {
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.post-list {
+  display: grid;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--s3);
+  transition: border-color 0.15s ease;
+}
+
+.post-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+}
+
+.post-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s2);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: var(--s1);
+}
+
+.post-card h3 {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: var(--s1);
+  letter-spacing: -0.01em;
+}
+
+.post-card h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.post-card h3 a:hover {
+  color: var(--accent);
+}
+
+.post-summary {
+  font-size: 0.96rem;
+  color: var(--muted);
+  margin: 0 0 var(--s2);
+}
+
+.post-card .tag-list {
+  margin-bottom: 0;
+}
+
+.prose {
+  padding-top: var(--s3);
+  max-width: 72ch;
+}
+
+.prose > h2:first-of-type {
+  margin-top: var(--s3);
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding: var(--s1) var(--s3);
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: var(--s3);
+}
+
+.prose-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+.prose-table th {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.post-back {
+  margin-top: var(--s4);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+.post-back a {
+  text-decoration: none;
+}
+
+.post-back a:hover {
+  text-decoration: underline;
 }
 
 /* Footer */
