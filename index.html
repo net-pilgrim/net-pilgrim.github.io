@@ -80,22 +80,15 @@
             <a class="navbar-link" href="#ai-policy">AI policy</a>
           </li>
           <li class="navbar-item">
-            <a class="navbar-link" href="#packages">Packages</a>
-          </li>
-          <li class="navbar-item">
-            <a class="navbar-link" href="#index">Index</a>
-          </li>
-          <li class="navbar-item">
             <a
               class="navbar-link"
-              href="#quickstart"
+              href="#"
               data-popover="#linksNavPopover"
               aria-expanded="false"
               aria-controls="linksNavPopover"
             >Resources</a>
             <div id="linksNavPopover" class="popover">
               <ul class="popover-list">
-                <li><a class="popover-link" href="#quickstart">Quick start</a></li>
                 <li><a class="popover-link" href="https://net-pilgrim.github.io/micronaut-sip/" target="_blank" rel="noopener noreferrer">Micronaut SIP reports</a></li>
                 <li><a class="popover-link" href="https://win32-svelte.vercel.app/" target="_blank" rel="noopener noreferrer">win32-svelte demo</a></li>
                 <li><a class="popover-link" href="https://github.com/orgs/net-pilgrim/packages" target="_blank" rel="noopener noreferrer">GitHub Packages</a></li>
@@ -282,163 +275,6 @@
             <tr>
               <td>clear cognitive handoffs</td>
               <td>When tasks are delegated to AI, scope, constraints, and verification boundaries are explicit, and engineers retain full understanding and accountability for every change.</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section id="packages" aria-labelledby="packages-heading">
-        <h2 id="packages-heading">Published packages</h2>
-        <p>
-          Seven Maven artifacts published to
-          <a href="https://github.com/orgs/net-pilgrim/packages" target="_blank" rel="noopener noreferrer">GitHub Packages</a>
-          from <code>micronaut-sip</code> under group <code>net.pilgrim</code>
-          (alongside in-repo modules <code>micronaut-ccxml</code>,
-          <code>micronaut-sgw</code>, <code>micronaut-sip-bdd</code>, and
-          <code>micronaut-vxml-test</code>).
-        </p>
-
-        <div class="table-wrap">
-          <table class="repo-table">
-            <thead>
-              <tr>
-                <th>Artifact</th>
-                <th>Scope</th>
-                <th>Registry</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>net.pilgrim:micronaut-sip</td>
-                <td>Reactive RFC 3261 SIP stack (UDP/TCP/TLS, filters, rate limiting)</td>
-                <td class="mono-cell"><a href="https://github.com/net-pilgrim/micronaut-sip/packages/3288738" target="_blank" rel="noopener noreferrer">maven ↗</a></td>
-              </tr>
-              <tr>
-                <td>net.pilgrim:micronaut-sdp</td>
-                <td>SDP parser, session model, and offer/answer negotiation</td>
-                <td class="mono-cell"><a href="https://github.com/net-pilgrim/micronaut-sip/packages/3288761" target="_blank" rel="noopener noreferrer">maven ↗</a></td>
-              </tr>
-              <tr>
-                <td>net.pilgrim:micronaut-rtp</td>
-                <td>Zero-copy Netty RTP media transport, G.711 codecs, and DSP hooks</td>
-                <td class="mono-cell"><a href="https://github.com/net-pilgrim/micronaut-sip/packages/3288763" target="_blank" rel="noopener noreferrer">maven ↗</a></td>
-              </tr>
-              <tr>
-                <td>net.pilgrim:micronaut-vxml</td>
-                <td>W3C VoiceXML 2.0 / 2.1 / 3.0 dialog engine and SRGS matcher</td>
-                <td class="mono-cell"><a href="https://github.com/net-pilgrim/micronaut-sip/packages/3307616" target="_blank" rel="noopener noreferrer">maven ↗</a></td>
-              </tr>
-              <tr>
-                <td>net.pilgrim:micronaut-mrcp</td>
-                <td>MRCPv2 speech synthesis and recognition protocol module</td>
-                <td class="mono-cell"><a href="https://github.com/net-pilgrim/micronaut-sip/packages/3307613" target="_blank" rel="noopener noreferrer">maven ↗</a></td>
-              </tr>
-              <tr>
-                <td>net.pilgrim:micronaut-msml</td>
-                <td>Media Server Markup Language (MSML) control module</td>
-                <td class="mono-cell"><a href="https://github.com/net-pilgrim/micronaut-sip/packages/3307618" target="_blank" rel="noopener noreferrer">maven ↗</a></td>
-              </tr>
-              <tr>
-                <td>net.pilgrim:statemachine-core</td>
-                <td>SCXML 1.0 event-driven state machine engine</td>
-                <td class="mono-cell"><a href="https://github.com/net-pilgrim/micronaut-sip/packages/3459819" target="_blank" rel="noopener noreferrer">maven ↗</a></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="index" aria-labelledby="index-heading">
-        <h2 id="index-heading">Repository index</h2>
-        <p>
-          At-a-glance map of public repositories hosted under
-          <code>github.com/net-pilgrim</code>.
-        </p>
-
-        <div class="table-wrap">
-          <table class="repo-table">
-            <thead>
-              <tr>
-                <th>Repository</th>
-                <th>Domain</th>
-                <th>Primary stack</th>
-                <th>License</th>
-                <th>Links</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><a href="https://github.com/net-pilgrim/micronaut-sip" target="_blank" rel="noopener noreferrer">micronaut-sip</a></td>
-                <td>Reactive SIP / VoiceXML / RTP suite</td>
-                <td class="mono-cell">Java 25 · Netty · AOT</td>
-                <td class="mono-cell">AGPL-3.0</td>
-                <td class="mono-cell">
-                  <a href="https://github.com/net-pilgrim/micronaut-sip" target="_blank" rel="noopener noreferrer">repo</a>
-                  ·
-                  <a href="https://net-pilgrim.github.io/micronaut-sip/" target="_blank" rel="noopener noreferrer">reports</a>
-                </td>
-              </tr>
-              <tr>
-                <td><a href="https://github.com/net-pilgrim/seagull" target="_blank" rel="noopener noreferrer">seagull</a></td>
-                <td>Telecom / IMS traffic generator</td>
-                <td class="mono-cell">C++11 · CMake · SCTP</td>
-                <td class="mono-cell">GPL-2.0</td>
-                <td class="mono-cell"><a href="https://github.com/net-pilgrim/seagull" target="_blank" rel="noopener noreferrer">repo</a></td>
-              </tr>
-              <tr>
-                <td><a href="https://github.com/net-pilgrim/x-svelte" target="_blank" rel="noopener noreferrer">x-svelte</a></td>
-                <td>Zero-VDI browser X11 display server</td>
-                <td class="mono-cell">TS · Go · Svelte 5</td>
-                <td class="mono-cell">AGPL-3.0</td>
-                <td class="mono-cell">
-                  <a href="https://github.com/net-pilgrim/x-svelte" target="_blank" rel="noopener noreferrer">repo</a>
-                  ·
-                  <a href="https://github.com/net-pilgrim/x-svelte/releases/tag/v0.2.3" target="_blank" rel="noopener noreferrer">v0.2.3</a>
-                </td>
-              </tr>
-              <tr>
-                <td><a href="https://github.com/net-pilgrim/win32-svelte" target="_blank" rel="noopener noreferrer">win32-svelte</a></td>
-                <td>Browser Win32 &amp; Wasm runtime</td>
-                <td class="mono-cell">TS · C/C++ · Svelte 5</td>
-                <td class="mono-cell">AGPL-3.0</td>
-                <td class="mono-cell">
-                  <a href="https://github.com/net-pilgrim/win32-svelte" target="_blank" rel="noopener noreferrer">repo</a>
-                  ·
-                  <a href="https://win32-svelte.vercel.app/" target="_blank" rel="noopener noreferrer">demo</a>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="quickstart" aria-labelledby="quickstart-heading">
-        <h2 id="quickstart-heading">Quick start &amp; open source</h2>
-        <p>
-          All projects are open source under copyleft licenses
-          (<code>AGPL-3.0</code> / <code>GPL-2.0</code>) and accept issues and
-          pull requests on GitHub.
-        </p>
-
-        <pre><code># Clone any net-pilgrim repository
-git clone https://github.com/net-pilgrim/micronaut-sip.git
-git clone https://github.com/net-pilgrim/seagull.git
-git clone https://github.com/net-pilgrim/x-svelte.git
-git clone https://github.com/net-pilgrim/win32-svelte.git</code></pre>
-
-        <table class="metrics-table" aria-label="Organization links">
-          <tbody>
-            <tr>
-              <td>organization</td>
-              <td><a href="https://github.com/net-pilgrim" target="_blank" rel="noopener noreferrer">github.com/net-pilgrim</a></td>
-            </tr>
-            <tr>
-              <td>pages</td>
-              <td><a href="https://net-pilgrim.github.io/" target="_blank" rel="noopener noreferrer">net-pilgrim.github.io</a></td>
-            </tr>
-            <tr>
-              <td>visual system</td>
-              <td><a href="https://github.com/dvoina/skeleton-ng" target="_blank" rel="noopener noreferrer">dvoina/skeleton-ng</a></td>
             </tr>
           </tbody>
         </table>
