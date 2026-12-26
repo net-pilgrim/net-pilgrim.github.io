@@ -23,6 +23,42 @@ Measured under identical conditions (5-minute sustained load with `X-Pickup-Dela
 
 Mean call latency measured roughly `52 ms` on both builds, leaving under `2 ms` of SIP stack processing overhead.
 
+## Reactive SIP call flow
+
+Inbound requests enter the non-blocking Netty transport, dispatch onto Java 25 Virtual Threads, and stream provisional and final responses from a declarative `@SipController`:
+
+```mermaid
+sequenceDiagram
+    participant UAC as SIP Caller
+    participant Netty as Netty UDP/TCP/TLS
+    participant Ctrl as @SipController
+
+    UAC->>Netty: INVITE (SDP offer)
+    Netty->>Ctrl: @OnInvite -> Flux
+    Ctrl-->>Netty: 180 Ringing
+    Netty-->>UAC: 180 Ringing
+    Ctrl-->>Netty: 200 OK (SDP answer)
+    Netty-->>UAC: 200 OK
+    UAC->>Netty: ACK
+    UAC->>Netty: BYE
+    Netty->>Ctrl: @OnBye -> Mono
+    Ctrl-->>UAC: 200 OK
+```
+
+```java
+@SipController
+public class CallController {
+
+    @OnInvite
+    public Flux<SipResponse> onInvite(SipRequest request, @SipCallId String callId) {
+        return Flux.concat(
+            Mono.just(SipResponse.ringing(request)),
+            Mono.delay(Duration.ofMillis(50)).map(t -> SipResponse.ok(request))
+        );
+    }
+}
+```
+
 ## Building the native binary
 
 Because handler routing is resolved at compile time via `ExecutableMethodProcessor`, no runtime reflection is required to wire SIP endpoints:

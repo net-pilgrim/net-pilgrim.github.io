@@ -78,7 +78,8 @@ def check_markdown_parser():
         "> Quoted *note*\n\n"
         "- item `<code>`\n\n"
         "| A | B |\n| --- | --- |\n| 1 | 2 |\n\n"
-        "```bash\necho hi\n```\n"
+        "```bash\necho hi\n```\n\n"
+        "```mermaid\ngraph LR\n  A --> B\n```\n"
     )
     out = build_blog.render_markdown(sample)
     assert '<h2 id="heading-one">Heading One</h2>' in out
@@ -86,6 +87,7 @@ def check_markdown_parser():
     assert "<ul><li>item <code>&lt;code&gt;</code></li></ul>" in out
     assert '<table class="prose-table">' in out
     assert '<pre><code class="language-bash">echo hi</code></pre>' in out
+    assert '<pre class="mermaid">graph LR\n  A --&gt; B</pre>' in out
 
 
 def main():
@@ -110,8 +112,12 @@ def main():
     assert not missing, f"Missing expected repo links: {missing}"
 
     check_page(site / "blog" / "index.html")
+    enhanced_posts = 0
     for post in posts:
-        check_page(site / "blog" / post.slug / "index.html")
+        post_parser = check_page(site / "blog" / post.slug / "index.html")
+        if "../../scripts/blog-enhance.js" in post_parser.local_assets:
+            enhanced_posts += 1
+    assert enhanced_posts >= 1, "Expected at least one post loading blog-enhance.js"
 
     css = (site / "styles" / "skeleton-ng.css").read_text(encoding="utf-8")
     for token in ("--bg:", "--surface:", "--text:", "--muted:", "--border:", "--accent:", "--mono:"):

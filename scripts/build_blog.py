@@ -142,8 +142,12 @@ def render_markdown(md: str) -> str:
                 code_lines.append(lines[i])
                 i += 1
             i += 1  # skip closing fence
-            cls = f' class="language-{lang}"' if lang else ""
-            out.append(f"<pre><code{cls}>{html.escape(chr(10).join(code_lines))}</code></pre>")
+            raw_code = "\n".join(code_lines)
+            if lang.lower() == "mermaid":
+                out.append(f'<pre class="mermaid">{html.escape(raw_code)}</pre>')
+            else:
+                cls = f' class="language-{lang}"' if lang else ""
+                out.append(f"<pre><code{cls}>{html.escape(raw_code)}</code></pre>")
             continue
 
         # Horizontal rule
@@ -240,7 +244,15 @@ def render_markdown(md: str) -> str:
     return "\n".join(out)
 
 
-def page_shell(*, title: str, description: str, canonical: str, prefix: str, body: str) -> str:
+def page_shell(
+    *,
+    title: str,
+    description: str,
+    canonical: str,
+    prefix: str,
+    body: str,
+    extra_scripts: str = "",
+) -> str:
     return f"""<!doctype html>
 <html lang="en">
   <head>
@@ -277,7 +289,7 @@ def page_shell(*, title: str, description: str, canonical: str, prefix: str, bod
       </footer>
     </main>
 
-    <script type="module" src="{prefix}scripts/theme-toggle.js"></script>
+    <script type="module" src="{prefix}scripts/theme-toggle.js"></script>{extra_scripts}
   </body>
 </html>
 """
@@ -367,12 +379,16 @@ def render_post_page(post: Post) -> str:
         <p class="post-back"><a href="../">← Back to all articles</a></p>
       </article>"""
 
+    needs_enhance = 'class="mermaid"' in post.body_html or 'class="language-' in post.body_html
+    extra = f'\n    <script type="module" src="../../scripts/blog-enhance.js"></script>' if needs_enhance else ""
+
     return page_shell(
         title=f"{post.title} — net-pilgrim",
         description=post.summary,
         canonical=f"https://net-pilgrim.github.io/blog/{post.slug}/",
         prefix="../../",
         body=body,
+        extra_scripts=extra,
     )
 
 
