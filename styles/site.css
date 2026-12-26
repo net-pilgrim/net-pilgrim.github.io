@@ -29,6 +29,14 @@ html {
   left: var(--s2);
 }
 
+.wrap {
+  max-width: 72rem;
+}
+
+header p.lead {
+  max-width: 66ch;
+}
+
 /* Header / hero */
 .kicker {
   margin-bottom: var(--s1);
@@ -327,7 +335,8 @@ html {
 .metrics-table td:first-child {
   font-family: var(--mono);
   color: var(--muted);
-  width: 34%;
+  width: 26%;
+  white-space: nowrap;
 }
 
 /* Footer */
@@ -396,5 +405,10 @@ html {
 
   .client-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metrics-table td:first-child {
+    width: auto;
+    white-space: normal;
   }
 }
