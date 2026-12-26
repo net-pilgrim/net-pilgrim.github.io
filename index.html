@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>net-pilgrim — Open-Source Protocols, Runtimes &amp; Systems</title>
+    <meta
+      name="description"
+      content="net-pilgrim builds open-source browser-native desktop protocols, reactive telecom stacks, and modernized systems tooling."
+    />
+    <meta property="og:title" content="net-pilgrim — Open-Source Protocols, Runtimes &amp; Systems" />
+    <meta
+      property="og:description"
+      content="Browser-native X11 &amp; Win32 runtimes, reactive RFC 3261 SIP on GraalVM, and modernized C++ traffic generation."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://net-pilgrim.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/skeleton-ng.css" />
+    <link rel="stylesheet" href="./styles/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <theme-toggle></theme-toggle>
+
+    <main id="main" class="wrap">
+      <header id="overview">
+        <p class="eyebrow kicker">net-pilgrim · github.com/net-pilgrim</p>
+        <h1>Protocols, runtimes, and systems built for the modern web.</h1>
+        <p class="lead">
+          An open-source engineering organization exploring wire-level network
+          protocols, browser-native OS and display runtimes, and lean,
+          spec-compliant infrastructure — from <code>X11</code> and
+          <code>Win32</code> in WebAssembly to reactive <code>RFC 3261</code>
+          SIP and multi-protocol traffic testing.
+        </p>
+
+        <div class="row hero-actions">
+          <a class="button button-primary" href="#projects">Explore projects</a>
+          <a class="button" href="https://github.com/net-pilgrim" target="_blank" rel="noopener noreferrer">GitHub organization</a>
+          <a class="button button-ghost" href="https://win32-svelte.vercel.app/" target="_blank" rel="noopener noreferrer">Live Win32 demo</a>
+        </div>
+      </header>
+
+      <div class="navbar-spacer"></div>
+      <nav class="navbar" aria-label="Primary">
+        <ul class="navbar-list">
+          <li class="navbar-item">
+            <a class="navbar-link" href="#overview">Overview</a>
+          </li>
+          <li class="navbar-item">
+            <a
+              class="navbar-link"
+              href="#projects"
+              data-popover="#projectsNavPopover"
+              aria-expanded="false"
+              aria-controls="projectsNavPopover"
+            >Projects</a>
+            <div id="projectsNavPopover" class="popover">
+              <ul class="popover-list">
+                <li><a class="popover-link" href="#project-x-svelte">x-svelte</a></li>
+                <li><a class="popover-link" href="#project-win32-svelte">win32-svelte</a></li>
+                <li><a class="popover-link" href="#project-micronaut-sip">micronaut-sip</a></li>
+                <li><a class="popover-link" href="#project-seagull">seagull</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="navbar-item">
+            <a class="navbar-link" href="#focus">Focus</a>
+          </li>
+          <li class="navbar-item">
+            <a class="navbar-link" href="#packages">Packages</a>
+          </li>
+          <li class="navbar-item">
+            <a class="navbar-link" href="#index">Index</a>
+          </li>
+          <li class="navbar-item">
+            <a
+              class="navbar-link"
+              href="#quickstart"
+              data-popover="#linksNavPopover"
+              aria-expanded="false"
+              aria-controls="linksNavPopover"
+            >Resources</a>
+            <div id="linksNavPopover" class="popover">
+              <ul class="popover-list">
+                <li><a class="popover-link" href="#quickstart">Quick start</a></li>
+                <li><a class="popover-link" href="https://net-pilgrim.github.io/micronaut-sip/" target="_blank" rel="noopener noreferrer">Micronaut SIP reports</a></li>
+                <li><a class="popover-link" href="https://win32-svelte.vercel.app/" target="_blank" rel="noopener noreferrer">win32-svelte demo</a></li>
+                <li><a class="popover-link" href="https://github.com/orgs/net-pilgrim/packages" target="_blank" rel="noopener noreferrer">GitHub Packages</a></li>
+                <li><a class="popover-link" href="https://github.com/net-pilgrim" target="_blank" rel="noopener noreferrer">GitHub organization</a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <section id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+        <p>
+          Four public repositories spanning browser display servers, WebAssembly
+          API runtimes, reactive telecom signaling, and protocol load testing.
+        </p>
+
+        <div class="grid projects-grid">
+          <article id="project-x-svelte" class="col-6 project-card">
+            <div class="project-meta">
+              <span>TypeScript · Svelte 5 · Go</span>
+              <span>AGPL-3.0</span>
+            </div>
+            <h3>x-svelte</h3>
+            <p class="project-tagline">In-browser X11 display server via WebSocket</p>
+            <p class="project-desc">
+              Implements X11 R6/R7, RENDER v0.10, and Indirect GLX&nbsp;→&nbsp;WebGL2
+              directly in the browser without <code>Xorg</code> or
+              <code>Xvfb</code>. Runs Linux desktop apps and Wine 11 Windows
+              apps over a Go multiplexing bridge with zstd compression, WAL
+              checkpoint recovery, PulseAudio streaming, and IPP PDF printing.
+            </p>
+            <ul class="tag-list" aria-label="Key capabilities">
+              <li>Canvas 2D &amp; WebGL2</li>
+              <li>zstd + adaptive JPEG</li>
+              <li>WAL reconnect</li>
+              <li>Web Components</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/net-pilgrim/x-svelte" target="_blank" rel="noopener noreferrer">Source →</a>
+              <a href="https://github.com/net-pilgrim/x-svelte/releases/tag/v0.2.3" target="_blank" rel="noopener noreferrer">v0.2.3 ↗</a>
+            </div>
+          </article>
+
+          <article id="project-win32-svelte" class="col-6 project-card">
+            <div class="project-meta">
+              <span>TypeScript · C/C++ · Svelte 5</span>
+              <span>AGPL-3.0</span>
+            </div>
+            <h3>win32-svelte</h3>
+            <p class="project-tagline">Browser Win32 API runtime &amp; WebAssembly bridge</p>
+            <p class="project-desc">
+              Message-driven Win32 kernel (<code>HWND</code> table,
+              <code>WndProc</code>, timers, menus, dialogs), Canvas-backed GDI,
+              and supporting subsystems (registry, VFS, print spooler, ODBC,
+              COM) inside a Windows 98-style desktop. Runs C/C++ Win32 and MFC
+              code compiled to freestanding <code>wasm32</code>.
+            </p>
+            <ul class="tag-list" aria-label="Key capabilities">
+              <li>wasm32-freestanding</li>
+              <li>Canvas GDI</li>
+              <li>MFC &amp; .rc compiler</li>
+              <li>98.css shell</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/net-pilgrim/win32-svelte" target="_blank" rel="noopener noreferrer">Source →</a>
+              <a href="https://win32-svelte.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+            </div>
+          </article>
+
+          <article id="project-micronaut-sip" class="col-6 project-card">
+            <div class="project-meta">
+              <span>Java 25 · Micronaut · Netty</span>
+              <span>AGPL-3.0</span>
+            </div>
+            <h3>micronaut-sip</h3>
+            <p class="project-tagline">Reactive telecom &amp; voice signaling suite on GraalVM</p>
+            <p class="project-desc">
+              Multi-module Netty and Project Reactor stack covering RFC 3261
+              SIP (UDP/TCP/TLS), SDP, zero-copy RTP, W3C VoiceXML 2.0–3.0,
+              SCXML, MRCPv2, MSML, CCXML, and TCAP/SIGTRAN SGW. Compiles to
+              GraalVM Native (~13&nbsp;ms startup, ~47&nbsp;MB idle RSS) with 7
+              published Maven artifacts.
+            </p>
+            <ul class="tag-list" aria-label="Key capabilities">
+              <li>SIP · SDP · RTP</li>
+              <li>VoiceXML &amp; SCXML</li>
+              <li>MRCPv2 · MSML · CCXML</li>
+              <li>13 ms native start</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/net-pilgrim/micronaut-sip" target="_blank" rel="noopener noreferrer">Source →</a>
+              <a href="https://net-pilgrim.github.io/micronaut-sip/" target="_blank" rel="noopener noreferrer">Test reports ↗</a>
+              <a href="https://github.com/orgs/net-pilgrim/packages?repo_name=micronaut-sip" target="_blank" rel="noopener noreferrer">Packages ↗</a>
+            </div>
+          </article>
+
+          <article id="project-seagull" class="col-6 project-card">
+            <div class="project-meta">
+              <span>C++11 · C · CMake · OpenSSL</span>
+              <span>GPL-2.0</span>
+            </div>
+            <h3>seagull</h3>
+            <p class="project-tagline">Modernized multi-protocol traffic generator (1.8.4)</p>
+            <p class="project-desc">
+              Upstream Seagull 1.8.2 rebuilt for current toolchains with a
+              clean CMake C++11 build, optional YAML scenarios and dictionaries
+              (plus <code>xml2yaml</code>), native kernel SCTP and simulated
+              M3UA/SCCP transports, multi-arch Ubuntu &amp; Alpine Docker
+              images, and pure bash helper scripts.
+            </p>
+            <ul class="tag-list" aria-label="Key capabilities">
+              <li>CMake C++11</li>
+              <li>XML &amp; YAML scenarios</li>
+              <li>Kernel SCTP &amp; TLS</li>
+              <li>Multi-arch Docker</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/net-pilgrim/seagull" target="_blank" rel="noopener noreferrer">Source →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="focus" aria-labelledby="focus-heading">
+        <h2 id="focus-heading">Engineering focus</h2>
+        <p>
+          Every repository follows the same bias: respect the wire protocol,
+          keep the architecture transparent, and avoid unnecessary layers.
+        </p>
+
+        <div class="grid plain-grid">
+          <div class="col-4 pillar">
+            <p class="pillar-num">01</p>
+            <h3>Browser-native runtimes</h3>
+            <p>
+              Render native drawing commands and OS message loops directly on
+              Canvas 2D, WebGL2, AudioWorklet, and WebAssembly instead of
+              streaming opaque video frames.
+            </p>
+          </div>
+          <div class="col-4 pillar">
+            <p class="pillar-num">02</p>
+            <h3>Spec-driven networking</h3>
+            <p>
+              Implement real RFC behavior — SIP transactions, DNS NAPTR/SRV
+              resolution, NAT <code>rport</code>, SCTP transports, and X11
+              extensions — backed by reproducible benchmarks.
+            </p>
+          </div>
+          <div class="col-4 pillar">
+            <p class="pillar-num">03</p>
+            <h3>Lean modern toolchains</h3>
+            <p>
+              Replace legacy build scripts and reflection-heavy stacks with
+              CMake, GraalVM AOT native images, Svelte 5 runes, and static
+              zero-overhead web primitives.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="packages" aria-labelledby="packages-heading">
+        <h2 id="packages-heading">Published packages</h2>
+        <p>
+          Seven Maven artifacts published to
+          <a href="https://github.com/orgs/net-pilgrim/packages" target="_blank" rel="noopener noreferrer">GitHub Packages</a>
+          from <code>micronaut-sip</code> under group <code>net.pilgrim</code>
+          (alongside in-repo modules <code>micronaut-ccxml</code>,
+          <code>micronaut-sgw</code>, <code>micronaut-sip-bdd</code>, and
+          <code>micronaut-vxml-test</code>).
+        </p>
+
+        <div class="table-wrap">
+          <table class="repo-table">
+            <thead>
+              <tr>
+                <th>Artifact</th>
+                <th>Scope</th>
+                <th>Registry</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>net.pilgrim:micronaut-sip</td>
+                <td>Reactive RFC 3261 SIP stack (UDP/TCP/TLS, filters, rate limiting)</td>
+                <td class="mono-cell"><a href="https://github.com/net-pilgrim/micronaut-sip/packages/3288738" target="_blank" rel="noopener noreferrer">maven ↗</a></td>
+              </tr>
+              <tr>
+                <td>net.pilgrim:micronaut-sdp</td>
+                <td>SDP parser, session model, and offer/answer negotiation</td>
+                <td class="mono-cell"><a href="https://github.com/net-pilgrim/micronaut-sip/packages/3288761" target="_blank" rel="noopener noreferrer">maven ↗</a></td>
+              </tr>
+              <tr>
+                <td>net.pilgrim:micronaut-rtp</td>
+                <td>Zero-copy Netty RTP media transport, G.711 codecs, and DSP hooks</td>
+                <td class="mono-cell"><a href="https://github.com/net-pilgrim/micronaut-sip/packages/3288763" target="_blank" rel="noopener noreferrer">maven ↗</a></td>
+              </tr>
+              <tr>
+                <td>net.pilgrim:micronaut-vxml</td>
+                <td>W3C VoiceXML 2.0 / 2.1 / 3.0 dialog engine and SRGS matcher</td>
+                <td class="mono-cell"><a href="https://github.com/net-pilgrim/micronaut-sip/packages/3307616" target="_blank" rel="noopener noreferrer">maven ↗</a></td>
+              </tr>
+              <tr>
+                <td>net.pilgrim:micronaut-mrcp</td>
+                <td>MRCPv2 speech synthesis and recognition protocol module</td>
+                <td class="mono-cell"><a href="https://github.com/net-pilgrim/micronaut-sip/packages/3307613" target="_blank" rel="noopener noreferrer">maven ↗</a></td>
+              </tr>
+              <tr>
+                <td>net.pilgrim:micronaut-msml</td>
+                <td>Media Server Markup Language (MSML) control module</td>
+                <td class="mono-cell"><a href="https://github.com/net-pilgrim/micronaut-sip/packages/3307618" target="_blank" rel="noopener noreferrer">maven ↗</a></td>
+              </tr>
+              <tr>
+                <td>net.pilgrim:statemachine-core</td>
+                <td>SCXML 1.0 event-driven state machine engine</td>
+                <td class="mono-cell"><a href="https://github.com/net-pilgrim/micronaut-sip/packages/3459819" target="_blank" rel="noopener noreferrer">maven ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="index" aria-labelledby="index-heading">
+        <h2 id="index-heading">Repository index</h2>
+        <p>
+          At-a-glance map of public repositories hosted under
+          <code>github.com/net-pilgrim</code>.
+        </p>
+
+        <div class="table-wrap">
+          <table class="repo-table">
+            <thead>
+              <tr>
+                <th>Repository</th>
+                <th>Domain</th>
+                <th>Primary stack</th>
+                <th>License</th>
+                <th>Links</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="https://github.com/net-pilgrim/x-svelte" target="_blank" rel="noopener noreferrer">x-svelte</a></td>
+                <td>Browser X11 display server</td>
+                <td class="mono-cell">TS · Go · Svelte 5</td>
+                <td class="mono-cell">AGPL-3.0</td>
+                <td class="mono-cell">
+                  <a href="https://github.com/net-pilgrim/x-svelte" target="_blank" rel="noopener noreferrer">repo</a>
+                  ·
+                  <a href="https://github.com/net-pilgrim/x-svelte/releases/tag/v0.2.3" target="_blank" rel="noopener noreferrer">v0.2.3</a>
+                </td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/net-pilgrim/win32-svelte" target="_blank" rel="noopener noreferrer">win32-svelte</a></td>
+                <td>Browser Win32 &amp; Wasm runtime</td>
+                <td class="mono-cell">TS · C/C++ · Svelte 5</td>
+                <td class="mono-cell">AGPL-3.0</td>
+                <td class="mono-cell">
+                  <a href="https://github.com/net-pilgrim/win32-svelte" target="_blank" rel="noopener noreferrer">repo</a>
+                  ·
+                  <a href="https://win32-svelte.vercel.app/" target="_blank" rel="noopener noreferrer">demo</a>
+                </td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/net-pilgrim/micronaut-sip" target="_blank" rel="noopener noreferrer">micronaut-sip</a></td>
+                <td>Reactive SIP / VoiceXML / RTP suite</td>
+                <td class="mono-cell">Java 25 · Netty · AOT</td>
+                <td class="mono-cell">AGPL-3.0</td>
+                <td class="mono-cell">
+                  <a href="https://github.com/net-pilgrim/micronaut-sip" target="_blank" rel="noopener noreferrer">repo</a>
+                  ·
+                  <a href="https://net-pilgrim.github.io/micronaut-sip/" target="_blank" rel="noopener noreferrer">reports</a>
+                </td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/net-pilgrim/seagull" target="_blank" rel="noopener noreferrer">seagull</a></td>
+                <td>Multi-protocol traffic generator</td>
+                <td class="mono-cell">C++11 · CMake · SCTP</td>
+                <td class="mono-cell">GPL-2.0</td>
+                <td class="mono-cell"><a href="https://github.com/net-pilgrim/seagull" target="_blank" rel="noopener noreferrer">repo</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="quickstart" aria-labelledby="quickstart-heading">
+        <h2 id="quickstart-heading">Quick start &amp; open source</h2>
+        <p>
+          All projects are open source under copyleft licenses
+          (<code>AGPL-3.0</code> / <code>GPL-2.0</code>) and accept issues and
+          pull requests on GitHub.
+        </p>
+
+        <pre><code># Clone any net-pilgrim repository
+git clone https://github.com/net-pilgrim/x-svelte.git
+git clone https://github.com/net-pilgrim/win32-svelte.git
+git clone https://github.com/net-pilgrim/micronaut-sip.git
+git clone https://github.com/net-pilgrim/seagull.git</code></pre>
+
+        <table class="metrics-table" aria-label="Organization links">
+          <tbody>
+            <tr>
+              <td>organization</td>
+              <td><a href="https://github.com/net-pilgrim" target="_blank" rel="noopener noreferrer">github.com/net-pilgrim</a></td>
+            </tr>
+            <tr>
+              <td>pages</td>
+              <td><a href="https://net-pilgrim.github.io/" target="_blank" rel="noopener noreferrer">net-pilgrim.github.io</a></td>
+            </tr>
+            <tr>
+              <td>visual system</td>
+              <td><a href="https://github.com/dvoina/skeleton-ng" target="_blank" rel="noopener noreferrer">dvoina/skeleton-ng</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <footer class="site-footer">
+        <p>© 2026 <a href="https://github.com/net-pilgrim" target="_blank" rel="noopener noreferrer">net-pilgrim</a></p>
+        <p>
+          Built with
+          <a href="https://github.com/dvoina/skeleton-ng" target="_blank" rel="noopener noreferrer">skeleton-ng</a>
+          · zero build step
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="./scripts/theme-toggle.js"></script>
+    <script>
+      const popoverTriggers = document.querySelectorAll('[data-popover]');
+
+      function closePopovers(exceptId = '') {
+        document.querySelectorAll('.popover.open').forEach((el) => {
+          if (`#${el.id}` !== exceptId) el.classList.remove('open');
+        });
+        popoverTriggers.forEach((trigger) => {
+          if (trigger.getAttribute('data-popover') !== exceptId) {
+            trigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      popoverTriggers.forEach((trigger) => {
+        trigger.addEventListener('click', (event) => {
+          event.preventDefault();
+          const popoverId = trigger.getAttribute('data-popover');
+          const popover = document.querySelector(popoverId);
+          if (!popover) return;
+          const opening = !popover.classList.contains('open');
+          closePopovers(popoverId);
+          popover.classList.toggle('open', opening);
+          trigger.setAttribute('aria-expanded', opening ? 'true' : 'false');
+        });
+      });
+
+      document.querySelectorAll('.popover a').forEach((link) => {
+        link.addEventListener('click', () => closePopovers());
+      });
+
+      document.addEventListener('click', (event) => {
+        if (!event.target.closest('.navbar-item')) closePopovers();
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          const active = document.querySelector('.navbar-link[aria-expanded="true"]');
+          closePopovers();
+          if (active) active.focus();
+        }
+      });
+    </script>
+  </body>
+</html>
