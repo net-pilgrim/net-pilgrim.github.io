@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>net-pilgrim — Open-Source Protocols, Runtimes &amp; Systems</title>
+    <title>net-pilgrim — High-Performance, Cost-Effective Solutions for Telecommunications Providers</title>
     <meta
       name="description"
-      content="net-pilgrim builds open-source browser-native desktop protocols, reactive telecom stacks, and modernized systems tooling."
+      content="net-pilgrim builds open-source, high-performance and cost-effective telecom signaling, protocol testing, and lightweight operational tooling for telecommunications providers."
     />
-    <meta property="og:title" content="net-pilgrim — Open-Source Protocols, Runtimes &amp; Systems" />
+    <meta property="og:title" content="net-pilgrim — Solutions for Telecommunications Providers" />
     <meta
       property="og:description"
-      content="Browser-native X11 &amp; Win32 runtimes, reactive RFC 3261 SIP on GraalVM, and modernized C++ traffic generation."
+      content="High-performance, cost-effective open-source solutions for telecommunications providers: reactive SIP/VoiceXML/RTP on GraalVM, modernized IMS traffic testing, and browser-native operational runtimes."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://net-pilgrim.github.io/" />
@@ -31,20 +31,20 @@
 
     <main id="main" class="wrap">
       <header id="overview">
-        <p class="eyebrow kicker">net-pilgrim · github.com/net-pilgrim</p>
-        <h1>Protocols, runtimes, and systems built for the modern web.</h1>
+        <p class="eyebrow kicker">net-pilgrim · telecommunications engineering</p>
+        <h1>High-performance, cost-effective solutions for telecommunications providers.</h1>
         <p class="lead">
-          An open-source engineering organization exploring wire-level network
-          protocols, browser-native OS and display runtimes, and lean,
-          spec-compliant infrastructure — from <code>X11</code> and
-          <code>Win32</code> in WebAssembly to reactive <code>RFC 3261</code>
-          SIP and multi-protocol traffic testing.
+          An open-source organization focused on carrier-grade efficiency and
+          lower infrastructure cost — delivering reactive <code>SIP</code>,
+          <code>RTP</code>, <code>VoiceXML</code>, and <code>SIGTRAN</code>
+          services on GraalVM Native, modernized <code>IMS</code> traffic
+          testing, and browser-native operational runtimes.
         </p>
 
         <div class="row hero-actions">
           <a class="button button-primary" href="#projects">Explore projects</a>
           <a class="button" href="https://github.com/net-pilgrim" target="_blank" rel="noopener noreferrer">GitHub organization</a>
-          <a class="button button-ghost" href="https://win32-svelte.vercel.app/" target="_blank" rel="noopener noreferrer">Live Win32 demo</a>
+          <a class="button button-ghost" href="https://net-pilgrim.github.io/micronaut-sip/" target="_blank" rel="noopener noreferrer">SIP test reports</a>
         </div>
       </header>
 
@@ -64,10 +64,10 @@
             >Projects</a>
             <div id="projectsNavPopover" class="popover">
               <ul class="popover-list">
-                <li><a class="popover-link" href="#project-x-svelte">x-svelte</a></li>
-                <li><a class="popover-link" href="#project-win32-svelte">win32-svelte</a></li>
                 <li><a class="popover-link" href="#project-micronaut-sip">micronaut-sip</a></li>
                 <li><a class="popover-link" href="#project-seagull">seagull</a></li>
+                <li><a class="popover-link" href="#project-x-svelte">x-svelte</a></li>
+                <li><a class="popover-link" href="#project-win32-svelte">win32-svelte</a></li>
               </ul>
             </div>
           </li>
@@ -104,63 +104,12 @@
       <section id="projects" aria-labelledby="projects-heading">
         <h2 id="projects-heading">Projects</h2>
         <p>
-          Four public repositories spanning browser display servers, WebAssembly
-          API runtimes, reactive telecom signaling, and protocol load testing.
+          Open-source repositories built for telecommunications providers —
+          spanning reactive voice and signaling stacks, carrier protocol load
+          testing, and low-overhead browser operational runtimes.
         </p>
 
         <div class="grid projects-grid">
-          <article id="project-x-svelte" class="col-6 project-card">
-            <div class="project-meta">
-              <span>TypeScript · Svelte 5 · Go</span>
-              <span>AGPL-3.0</span>
-            </div>
-            <h3>x-svelte</h3>
-            <p class="project-tagline">In-browser X11 display server via WebSocket</p>
-            <p class="project-desc">
-              Implements X11 R6/R7, RENDER v0.10, and Indirect GLX&nbsp;→&nbsp;WebGL2
-              directly in the browser without <code>Xorg</code> or
-              <code>Xvfb</code>. Runs Linux desktop apps and Wine 11 Windows
-              apps over a Go multiplexing bridge with zstd compression, WAL
-              checkpoint recovery, PulseAudio streaming, and IPP PDF printing.
-            </p>
-            <ul class="tag-list" aria-label="Key capabilities">
-              <li>Canvas 2D &amp; WebGL2</li>
-              <li>zstd + adaptive JPEG</li>
-              <li>WAL reconnect</li>
-              <li>Web Components</li>
-            </ul>
-            <div class="project-links">
-              <a href="https://github.com/net-pilgrim/x-svelte" target="_blank" rel="noopener noreferrer">Source →</a>
-              <a href="https://github.com/net-pilgrim/x-svelte/releases/tag/v0.2.3" target="_blank" rel="noopener noreferrer">v0.2.3 ↗</a>
-            </div>
-          </article>
-
-          <article id="project-win32-svelte" class="col-6 project-card">
-            <div class="project-meta">
-              <span>TypeScript · C/C++ · Svelte 5</span>
-              <span>AGPL-3.0</span>
-            </div>
-            <h3>win32-svelte</h3>
-            <p class="project-tagline">Browser Win32 API runtime &amp; WebAssembly bridge</p>
-            <p class="project-desc">
-              Message-driven Win32 kernel (<code>HWND</code> table,
-              <code>WndProc</code>, timers, menus, dialogs), Canvas-backed GDI,
-              and supporting subsystems (registry, VFS, print spooler, ODBC,
-              COM) inside a Windows 98-style desktop. Runs C/C++ Win32 and MFC
-              code compiled to freestanding <code>wasm32</code>.
-            </p>
-            <ul class="tag-list" aria-label="Key capabilities">
-              <li>wasm32-freestanding</li>
-              <li>Canvas GDI</li>
-              <li>MFC &amp; .rc compiler</li>
-              <li>98.css shell</li>
-            </ul>
-            <div class="project-links">
-              <a href="https://github.com/net-pilgrim/win32-svelte" target="_blank" rel="noopener noreferrer">Source →</a>
-              <a href="https://win32-svelte.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
-            </div>
-          </article>
-
           <article id="project-micronaut-sip" class="col-6 project-card">
             <div class="project-meta">
               <span>Java 25 · Micronaut · Netty</span>
@@ -194,13 +143,13 @@
               <span>GPL-2.0</span>
             </div>
             <h3>seagull</h3>
-            <p class="project-tagline">Modernized multi-protocol traffic generator (1.8.4)</p>
+            <p class="project-tagline">Modernized multi-protocol telecom traffic generator (1.8.4)</p>
             <p class="project-desc">
-              Upstream Seagull 1.8.2 rebuilt for current toolchains with a
-              clean CMake C++11 build, optional YAML scenarios and dictionaries
-              (plus <code>xml2yaml</code>), native kernel SCTP and simulated
-              M3UA/SCCP transports, multi-arch Ubuntu &amp; Alpine Docker
-              images, and pure bash helper scripts.
+              Upstream Seagull 1.8.2 rebuilt for modern carrier test benches
+              with a clean CMake C++11 build, optional YAML scenarios and
+              dictionaries (plus <code>xml2yaml</code>), native kernel SCTP and
+              simulated M3UA/SCCP transports, multi-arch Ubuntu &amp; Alpine
+              Docker images, and pure bash helper scripts.
             </p>
             <ul class="tag-list" aria-label="Key capabilities">
               <li>CMake C++11</li>
@@ -212,42 +161,95 @@
               <a href="https://github.com/net-pilgrim/seagull" target="_blank" rel="noopener noreferrer">Source →</a>
             </div>
           </article>
+
+          <article id="project-x-svelte" class="col-6 project-card">
+            <div class="project-meta">
+              <span>TypeScript · Svelte 5 · Go</span>
+              <span>AGPL-3.0</span>
+            </div>
+            <h3>x-svelte</h3>
+            <p class="project-tagline">In-browser X11 display server for zero-VDI app delivery</p>
+            <p class="project-desc">
+              Implements X11 R6/R7, RENDER v0.10, and Indirect GLX&nbsp;→&nbsp;WebGL2
+              directly in the browser without <code>Xorg</code> or
+              <code>Xvfb</code>. Delivers Linux and Wine 11 operational tools
+              over a Go multiplexing bridge with zstd compression, WAL
+              checkpoint recovery, PulseAudio streaming, and IPP PDF printing.
+            </p>
+            <ul class="tag-list" aria-label="Key capabilities">
+              <li>Canvas 2D &amp; WebGL2</li>
+              <li>zstd + adaptive JPEG</li>
+              <li>WAL reconnect</li>
+              <li>Web Components</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/net-pilgrim/x-svelte" target="_blank" rel="noopener noreferrer">Source →</a>
+              <a href="https://github.com/net-pilgrim/x-svelte/releases/tag/v0.2.3" target="_blank" rel="noopener noreferrer">v0.2.3 ↗</a>
+            </div>
+          </article>
+
+          <article id="project-win32-svelte" class="col-6 project-card">
+            <div class="project-meta">
+              <span>TypeScript · C/C++ · Svelte 5</span>
+              <span>AGPL-3.0</span>
+            </div>
+            <h3>win32-svelte</h3>
+            <p class="project-tagline">Browser Win32 API runtime &amp; WebAssembly bridge</p>
+            <p class="project-desc">
+              Message-driven Win32 kernel (<code>HWND</code> table,
+              <code>WndProc</code>, timers, menus, dialogs), Canvas-backed GDI,
+              and supporting subsystems (registry, VFS, print spooler, ODBC,
+              COM) inside a browser desktop — enabling migration of legacy C/C++
+              Win32 and MFC tools to freestanding <code>wasm32</code>.
+            </p>
+            <ul class="tag-list" aria-label="Key capabilities">
+              <li>wasm32-freestanding</li>
+              <li>Canvas GDI</li>
+              <li>MFC &amp; .rc compiler</li>
+              <li>98.css shell</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/net-pilgrim/win32-svelte" target="_blank" rel="noopener noreferrer">Source →</a>
+              <a href="https://win32-svelte.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+            </div>
+          </article>
         </div>
       </section>
 
       <section id="focus" aria-labelledby="focus-heading">
-        <h2 id="focus-heading">Engineering focus</h2>
+        <h2 id="focus-heading">Telecommunications focus</h2>
         <p>
-          Every repository follows the same bias: respect the wire protocol,
-          keep the architecture transparent, and avoid unnecessary layers.
+          Designed to help telecommunications providers replace costly,
+          monolithic vendor stacks with high-throughput, transparent open-source
+          components.
         </p>
 
         <div class="grid plain-grid">
           <div class="col-4 pillar">
             <p class="pillar-num">01</p>
-            <h3>Browser-native runtimes</h3>
+            <h3>High throughput, low footprint</h3>
             <p>
-              Render native drawing commands and OS message loops directly on
-              Canvas 2D, WebGL2, AudioWorklet, and WebAssembly instead of
-              streaming opaque video frames.
+              GraalVM AOT native binaries (~13&nbsp;ms startup, ~66–75% lower
+              memory), zero-copy Netty buffers, and Java 25 Virtual Threads cut
+              cloud and bare-metal operating costs.
             </p>
           </div>
           <div class="col-4 pillar">
             <p class="pillar-num">02</p>
-            <h3>Spec-driven networking</h3>
+            <h3>Standards-compliant signaling</h3>
             <p>
-              Implement real RFC behavior — SIP transactions, DNS NAPTR/SRV
-              resolution, NAT <code>rport</code>, SCTP transports, and X11
-              extensions — backed by reproducible benchmarks.
+              RFC-driven SIP, SDP, RTP, VoiceXML 2.0–3.0, MRCPv2, MSML, CCXML,
+              TCAP/SIGTRAN, and SCTP implementations verified with BDD specs and
+              Seagull load generators.
             </p>
           </div>
           <div class="col-4 pillar">
             <p class="pillar-num">03</p>
-            <h3>Lean modern toolchains</h3>
+            <h3>Cost-effective ops modernization</h3>
             <p>
-              Replace legacy build scripts and reflection-heavy stacks with
-              CMake, GraalVM AOT native images, Svelte 5 runes, and static
-              zero-overhead web primitives.
+              Bring legacy Linux/X11 and Win32 operational consoles into
+              standard browsers over WebSockets and WebAssembly — avoiding heavy
+              VDI licenses and framebuffer streaming overhead.
             </p>
           </div>
         </div>
@@ -334,8 +336,26 @@
             </thead>
             <tbody>
               <tr>
+                <td><a href="https://github.com/net-pilgrim/micronaut-sip" target="_blank" rel="noopener noreferrer">micronaut-sip</a></td>
+                <td>Reactive SIP / VoiceXML / RTP suite</td>
+                <td class="mono-cell">Java 25 · Netty · AOT</td>
+                <td class="mono-cell">AGPL-3.0</td>
+                <td class="mono-cell">
+                  <a href="https://github.com/net-pilgrim/micronaut-sip" target="_blank" rel="noopener noreferrer">repo</a>
+                  ·
+                  <a href="https://net-pilgrim.github.io/micronaut-sip/" target="_blank" rel="noopener noreferrer">reports</a>
+                </td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/net-pilgrim/seagull" target="_blank" rel="noopener noreferrer">seagull</a></td>
+                <td>Telecom / IMS traffic generator</td>
+                <td class="mono-cell">C++11 · CMake · SCTP</td>
+                <td class="mono-cell">GPL-2.0</td>
+                <td class="mono-cell"><a href="https://github.com/net-pilgrim/seagull" target="_blank" rel="noopener noreferrer">repo</a></td>
+              </tr>
+              <tr>
                 <td><a href="https://github.com/net-pilgrim/x-svelte" target="_blank" rel="noopener noreferrer">x-svelte</a></td>
-                <td>Browser X11 display server</td>
+                <td>Zero-VDI browser X11 display server</td>
                 <td class="mono-cell">TS · Go · Svelte 5</td>
                 <td class="mono-cell">AGPL-3.0</td>
                 <td class="mono-cell">
@@ -355,24 +375,6 @@
                   <a href="https://win32-svelte.vercel.app/" target="_blank" rel="noopener noreferrer">demo</a>
                 </td>
               </tr>
-              <tr>
-                <td><a href="https://github.com/net-pilgrim/micronaut-sip" target="_blank" rel="noopener noreferrer">micronaut-sip</a></td>
-                <td>Reactive SIP / VoiceXML / RTP suite</td>
-                <td class="mono-cell">Java 25 · Netty · AOT</td>
-                <td class="mono-cell">AGPL-3.0</td>
-                <td class="mono-cell">
-                  <a href="https://github.com/net-pilgrim/micronaut-sip" target="_blank" rel="noopener noreferrer">repo</a>
-                  ·
-                  <a href="https://net-pilgrim.github.io/micronaut-sip/" target="_blank" rel="noopener noreferrer">reports</a>
-                </td>
-              </tr>
-              <tr>
-                <td><a href="https://github.com/net-pilgrim/seagull" target="_blank" rel="noopener noreferrer">seagull</a></td>
-                <td>Multi-protocol traffic generator</td>
-                <td class="mono-cell">C++11 · CMake · SCTP</td>
-                <td class="mono-cell">GPL-2.0</td>
-                <td class="mono-cell"><a href="https://github.com/net-pilgrim/seagull" target="_blank" rel="noopener noreferrer">repo</a></td>
-              </tr>
             </tbody>
           </table>
         </div>
@@ -387,10 +389,10 @@
         </p>
 
         <pre><code># Clone any net-pilgrim repository
-git clone https://github.com/net-pilgrim/x-svelte.git
-git clone https://github.com/net-pilgrim/win32-svelte.git
 git clone https://github.com/net-pilgrim/micronaut-sip.git
-git clone https://github.com/net-pilgrim/seagull.git</code></pre>
+git clone https://github.com/net-pilgrim/seagull.git
+git clone https://github.com/net-pilgrim/x-svelte.git
+git clone https://github.com/net-pilgrim/win32-svelte.git</code></pre>
 
         <table class="metrics-table" aria-label="Organization links">
           <tbody>
