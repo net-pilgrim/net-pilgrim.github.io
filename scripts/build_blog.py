@@ -306,6 +306,7 @@ def render_nav(prefix: str) -> str:
           <li class="navbar-item"><a class="navbar-link" href="{prefix}#clients">Clients</a></li>
           <li class="navbar-item"><a class="navbar-link" href="{prefix}#ai-policy">AI policy</a></li>
           <li class="navbar-item"><a class="navbar-link navbar-link--active" href="{prefix}blog/" aria-current="page">Blog</a></li>
+          <li class="navbar-item"><a class="navbar-link" href="{prefix}team/">Team</a></li>
         </ul>
       </nav>"""
 
@@ -437,7 +438,7 @@ def build(out_dir: Path = OUT_DIR) -> list[Post]:
     # Copy root static files
     for fname in ("index.html", "favicon.svg"):
         shutil.copy2(ROOT / fname, out_dir / fname)
-    for dname in ("styles", "assets"):
+    for dname in ("styles", "assets", "team"):
         shutil.copytree(ROOT / dname, out_dir / dname)
     # Copy browser scripts only (exclude Python build script)
     scripts_out = out_dir / "scripts"

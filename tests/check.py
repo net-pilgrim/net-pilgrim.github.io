@@ -98,6 +98,7 @@ def main():
     site = ROOT / "_site"
     index_parser = check_page(site / "index.html")
     assert any(a.get("href") == "./blog/" for a in index_parser.anchors), "Missing ./blog/ nav link"
+    assert any(a.get("href") == "./team/" for a in index_parser.anchors), "Missing ./team/ nav link"
 
     expected_links = {
         "https://github.com/net-pilgrim/x-svelte",
@@ -110,6 +111,10 @@ def main():
     found = {a.get("href", "") for a in index_parser.anchors}
     missing = expected_links - found
     assert not missing, f"Missing expected repo links: {missing}"
+
+    check_page(site / "team" / "index.html")
+    team_html = (site / "team" / "index.html").read_text(encoding="utf-8")
+    assert "Daniel Voina" in team_html and "Nicoleta Voina" in team_html
 
     check_page(site / "blog" / "index.html")
     enhanced_posts = 0
