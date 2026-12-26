@@ -35,21 +35,13 @@ html {
 
 header p.lead {
   max-width: 66ch;
+  margin-bottom: 0;
 }
 
 /* Header / hero */
 .kicker {
   margin-bottom: var(--s1);
   letter-spacing: 0.03em;
-}
-
-.hero-actions {
-  margin-top: var(--s3);
-  margin-bottom: 0;
-}
-
-.hero-actions .button {
-  margin-bottom: 0;
 }
 
 /* Sticky navbar & popovers (faithful to skeleton-ng demo) */
