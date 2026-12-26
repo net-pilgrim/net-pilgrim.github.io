@@ -3,6 +3,7 @@
 
 import json
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
@@ -118,6 +119,22 @@ def check_markdown_parser():
     assert '<table class="prose-table">' in out
     assert '<pre><code class="language-bash">echo hi</code></pre>' in out
     assert '<pre class="mermaid">graph LR\n  A --&gt; B</pre>' in out
+
+    # Frontmatter date drives post date & ordering (not filename)
+    with tempfile.TemporaryDirectory() as tmp:
+        td = Path(tmp)
+        (td / "z-older.md").write_text("---\ntitle: Older\ndate: 2025-01-10\nsummary: s\n---\nbody\n", encoding="utf-8")
+        (td / "a-newer.md").write_text("---\ntitle: Newer\ndate: 2026-05-01\nsummary: s\n---\nbody\n", encoding="utf-8")
+        loaded = build_blog.load_posts(td)
+        assert [p.slug for p in loaded] == ["a-newer", "z-older"]
+        assert [p.date for p in loaded] == ["2026-05-01", "2025-01-10"]
+
+        (td / "bad.md").write_text("---\ntitle: Bad\ndate: not-a-date\nsummary: s\n---\nbody\n", encoding="utf-8")
+        try:
+            build_blog.load_posts(td)
+            raise AssertionError("Expected ValueError for invalid frontmatter date")
+        except ValueError:
+            pass
 
 
 def main():

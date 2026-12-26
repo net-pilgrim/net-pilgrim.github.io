@@ -524,8 +524,11 @@ def load_posts(posts_dir: Path = POSTS_DIR) -> list[Post]:
         for req in ("title", "date", "summary"):
             if not meta.get(req):
                 raise ValueError(f"{path}: missing required frontmatter field '{req}'")
-        slug = meta.get("slug") or re.sub(r"^\d{4}-\d{2}-\d{2}-", "", path.stem)
-        slug = slugify(slug)
+        try:
+            parsed_date = datetime.strptime(meta["date"], "%Y-%m-%d").strftime("%Y-%m-%d")
+        except ValueError as exc:
+            raise ValueError(f"{path}: invalid frontmatter date {meta['date']!r} (expected YYYY-MM-DD)") from exc
+        slug = slugify(meta.get("slug") or path.stem)
         if slug in seen_slugs:
             raise ValueError(f"Duplicate post slug: {slug}")
         seen_slugs.add(slug)
@@ -537,7 +540,7 @@ def load_posts(posts_dir: Path = POSTS_DIR) -> list[Post]:
             Post(
                 slug=slug,
                 title=meta["title"],
-                date=meta["date"],
+                date=parsed_date,
                 summary=meta["summary"],
                 tags=tags,
                 body_md=body_md,
