@@ -291,7 +291,7 @@ header p.lead {
   margin-bottom: 0;
 }
 
-/* Client list */
+/* Client logo strip */
 .clients-block {
   margin-top: var(--s3);
   padding-top: var(--s3);
@@ -299,29 +299,68 @@ header p.lead {
 }
 
 .clients-label {
-  margin: 0 0 var(--s2);
+  margin: 0 0 var(--s3);
 }
 
-.client-list {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--s1);
+.client-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3) var(--s3);
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.client-list li {
+.client-logos li {
   margin: 0;
-  padding: 0.7rem var(--s2);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--text);
   display: flex;
   align-items: center;
+  justify-content: center;
+}
+
+.client-logo {
+  display: block;
+  height: 1.75rem;
+  width: auto;
+  max-width: 8.5rem;
+  opacity: 0.7;
+  transition: opacity 0.15s ease;
+}
+
+.client-logo--compact {
+  height: 1.25rem;
+}
+
+.client-logo--tall {
+  height: 2.35rem;
+}
+
+.client-logo:hover {
+  opacity: 1;
+}
+
+:root:not([data-theme="light"]) {
+  @media (prefers-color-scheme: dark) {
+    .client-logo {
+      filter: invert(1);
+      opacity: 0.78;
+    }
+
+    .client-logo:hover {
+      opacity: 1;
+    }
+  }
+}
+
+:root[data-theme="dark"] .client-logo {
+  filter: invert(1);
+  opacity: 0.78;
+}
+
+:root[data-theme="dark"] .client-logo:hover {
+  opacity: 1;
 }
 
 /* Policy table */
@@ -403,8 +442,21 @@ header p.lead {
     padding: var(--s2);
   }
 
-  .client-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .client-logos {
+    justify-content: flex-start;
+    gap: var(--s2) var(--s3);
+  }
+
+  .client-logo {
+    height: 1.45rem;
+  }
+
+  .client-logo--compact {
+    height: 1.05rem;
+  }
+
+  .client-logo--tall {
+    height: 1.95rem;
   }
 
   .metrics-table td:first-child {
