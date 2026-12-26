@@ -283,6 +283,39 @@ html {
   margin-bottom: 0;
 }
 
+/* Client list */
+.clients-block {
+  margin-top: var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--border);
+}
+
+.clients-label {
+  margin: 0 0 var(--s2);
+}
+
+.client-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.client-list li {
+  margin: 0;
+  padding: 0.7rem var(--s2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+}
+
 /* Policy table */
 .metrics-table {
   width: 100%;
@@ -359,5 +392,9 @@ html {
 
   .project-card {
     padding: var(--s2);
+  }
+
+  .client-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
