@@ -5,9 +5,11 @@ summary: How net-pilgrim/deck delivers synchronized Reveal.js slides, hand-drawn
 tags: trainings, nodejs, sse, revealjs, open-source
 ---
 
-Running technical trainings usually forces an awkward trade-off: static slide decks lose whiteboard interactivity, while commercial presentation platforms lock course material into proprietary clouds.
+[net-pilgrim/deck](https://github.com/net-pilgrim/deck) grew out of frustration with existing slide delivery platforms. We genuinely loved tools like [Slidev](https://sli.dev/) and [Marp](https://marp.app/) for authoring Markdown slides, but neither was quite the right fit for our live training use cases.
 
-[net-pilgrim/deck](https://github.com/net-pilgrim/deck) takes the opposite approach — a small, self-hostable presentation server built on [Reveal.js](https://revealjs.com/), Server-Sent Events (SSE), and a [Rough.js](https://roughjs.com/) SVG drawing overlay. The core relay (`server.mjs`) is roughly 275 lines of plain JavaScript using only Node.js built-ins.
+During interactive workshops, we wanted attendees to follow the presenter's exact slide and fragment in real time, see whiteboard-style annotations drawn live on top of diagrams, keep presenter speaker notes strictly private on the server, and let participants pin questions directly onto slides — without pulling in a heavy build pipeline or locking course material into a third-party platform.
+
+So we built a small, self-hostable presentation server on top of [Reveal.js](https://revealjs.com/), Server-Sent Events (SSE), and a [Rough.js](https://roughjs.com/) SVG drawing overlay. The core relay (`server.mjs`) is roughly 275 lines of plain JavaScript using only Node.js built-ins.
 
 ## Architecture at a glance
 
