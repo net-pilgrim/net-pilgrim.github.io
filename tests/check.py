@@ -136,7 +136,7 @@ def main():
         "https://github.com/net-pilgrim/win32-svelte",
         "https://github.com/net-pilgrim/micronaut-sip",
         "https://github.com/net-pilgrim/seagull",
-        "https://github.com/orgs/net-pilgrim/packages",
+        "https://github.com/orgs/net-pilgrim/packages?repo_name=micronaut-sip",
     }
     found = {a.get("href", "") for a in index_parser.anchors}
     missing = expected_links - found

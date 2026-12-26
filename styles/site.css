@@ -317,16 +317,22 @@ header p.lead {
 /* Client logo strip */
 .client-logos {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--s3) var(--s3);
+  justify-content: flex-start;
+  gap: var(--s3);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
   list-style: none;
   margin: var(--s3) 0 0;
-  padding: 0;
+  padding: 0 0 var(--s1);
 }
 
 .client-logos li {
+  flex: 0 0 auto;
   margin: 0;
   display: flex;
   align-items: center;
@@ -693,7 +699,6 @@ pre.mermaid svg {
   }
 
   .client-logos {
-    justify-content: flex-start;
     gap: var(--s2) var(--s3);
   }
 
