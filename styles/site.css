@@ -5,6 +5,36 @@ html {
   scroll-padding-top: 4.5rem;
 }
 
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("../assets/bg-athos.jpg") center 42% / cover no-repeat;
+  opacity: 0.09;
+  filter: saturate(35%) brightness(1.05);
+}
+
+:root:not([data-theme="light"]) {
+  @media (prefers-color-scheme: dark) {
+    body::before {
+      opacity: 0.08;
+      filter: saturate(30%) brightness(0.75) contrast(1.05);
+    }
+  }
+}
+
+:root[data-theme="dark"] body::before {
+  opacity: 0.08;
+  filter: saturate(30%) brightness(0.75) contrast(1.05);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
