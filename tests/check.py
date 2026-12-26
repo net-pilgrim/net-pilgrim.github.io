@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Self-check for the net-pilgrim static presentation site and Markdown blog."""
 
+import json
 import sys
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -18,6 +20,11 @@ class PageParser(HTMLParser):
         self.local_assets = []
         self.popovers = []
         self.has_theme_toggle = False
+        self.canonical = None
+        self.metas = {}
+        self.json_ld = []
+        self._in_json_ld = False
+        self._json_buf = []
 
     def handle_starttag(self, tag, attrs):
         attr = dict(attrs)
@@ -26,6 +33,15 @@ class PageParser(HTMLParser):
             self.ids.add(attr["id"])
         if tag == "theme-toggle":
             self.has_theme_toggle = True
+        if tag == "link" and attr.get("rel") == "canonical":
+            self.canonical = attr.get("href")
+        if tag == "meta":
+            key = attr.get("name") or attr.get("property")
+            if key:
+                self.metas[key] = attr.get("content", "")
+        if tag == "script" and attr.get("type") == "application/ld+json":
+            self._in_json_ld = True
+            self._json_buf = []
         if tag in ("link", "script", "img"):
             ref = attr.get("href") or attr.get("src") or ""
             if ref.startswith(("./", "../")):
@@ -35,11 +51,25 @@ class PageParser(HTMLParser):
         if "data-popover" in attr:
             self.popovers.append(attr["data-popover"])
 
+    def handle_data(self, data):
+        if self._in_json_ld:
+            self._json_buf.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self._in_json_ld:
+            self._in_json_ld = False
+            self.json_ld.append(json.loads("".join(self._json_buf)))
+
 
 def check_page(path: Path) -> PageParser:
     parser = PageParser()
     parser.feed(path.read_text(encoding="utf-8"))
     assert parser.has_theme_toggle, f"{path}: missing <theme-toggle>"
+    assert parser.canonical and parser.canonical.startswith("https://net-pilgrim.github.io/"), f"{path}: missing canonical"
+    assert parser.metas.get("description"), f"{path}: missing meta description"
+    assert parser.metas.get("og:image"), f"{path}: missing og:image"
+    assert parser.metas.get("twitter:card") == "summary_large_image", f"{path}: missing twitter:card"
+    assert parser.json_ld, f"{path}: missing JSON-LD structured data"
 
     for asset in parser.local_assets:
         resolved = (path.parent / asset).resolve()
@@ -123,6 +153,24 @@ def main():
         if "../../scripts/blog-enhance.js" in post_parser.local_assets:
             enhanced_posts += 1
     assert enhanced_posts >= 1, "Expected at least one post loading blog-enhance.js"
+
+    # SEO artifacts: robots.txt, sitemap.xml, blog/feed.xml
+    robots = (site / "robots.txt").read_text(encoding="utf-8")
+    assert "Sitemap: https://net-pilgrim.github.io/sitemap.xml" in robots
+
+    sitemap_root = ET.fromstring((site / "sitemap.xml").read_text(encoding="utf-8"))
+    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    locs = {el.text for el in sitemap_root.findall("sm:url/sm:loc", ns)}
+    assert {
+        "https://net-pilgrim.github.io/",
+        "https://net-pilgrim.github.io/team/",
+        "https://net-pilgrim.github.io/blog/",
+    }.issubset(locs), f"Incomplete sitemap locs: {locs}"
+    for post in posts:
+        assert f"https://net-pilgrim.github.io/blog/{post.slug}/" in locs
+
+    rss_root = ET.fromstring((site / "blog" / "feed.xml").read_text(encoding="utf-8"))
+    assert len(rss_root.findall("channel/item")) == len(posts)
 
     css = (site / "styles" / "skeleton-ng.css").read_text(encoding="utf-8")
     for token in ("--bg:", "--surface:", "--text:", "--muted:", "--border:", "--accent:", "--mono:"):

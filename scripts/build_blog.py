@@ -8,16 +8,21 @@ builds the complete publishable site into _site/ (copying root static assets).
 from __future__ import annotations
 
 import html
+import json
 import math
 import re
 import shutil
 import sys
 from dataclasses import dataclass
+from datetime import datetime, timezone
+from email.utils import format_datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTS_DIR = ROOT / "blog" / "posts"
 OUT_DIR = ROOT / "_site"
+SITE_URL = "https://net-pilgrim.github.io"
+OG_IMAGE = f"{SITE_URL}/assets/bg-athos.jpg"
 
 SAFE_URL_RE = re.compile(r"^(https?://|mailto:|/|\./|\.\./|#)", re.I)
 
@@ -251,8 +256,16 @@ def page_shell(
     canonical: str,
     prefix: str,
     body: str,
+    og_type: str = "website",
+    extra_head: str = "",
+    json_ld: dict | None = None,
     extra_scripts: str = "",
 ) -> str:
+    ld_block = ""
+    if json_ld is not None:
+        safe_json = json.dumps(json_ld, ensure_ascii=False).replace("</", "<\\/")
+        ld_block = f'\n    <script type="application/ld+json">{safe_json}</script>'
+
     return f"""<!doctype html>
 <html lang="en">
   <head>
@@ -260,10 +273,20 @@ def page_shell(
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{html.escape(title)}</title>
     <meta name="description" content="{html.escape(description, quote=True)}" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="{html.escape(canonical, quote=True)}" />
+    <link rel="alternate" type="application/rss+xml" title="net-pilgrim Blog" href="{SITE_URL}/blog/feed.xml" />
+    <meta property="og:site_name" content="net-pilgrim" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="{html.escape(title, quote=True)}" />
     <meta property="og:description" content="{html.escape(description, quote=True)}" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="{html.escape(og_type, quote=True)}" />
     <meta property="og:url" content="{html.escape(canonical, quote=True)}" />
+    <meta property="og:image" content="{OG_IMAGE}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{html.escape(title, quote=True)}" />
+    <meta name="twitter:description" content="{html.escape(description, quote=True)}" />
+    <meta name="twitter:image" content="{OG_IMAGE}" />{extra_head}{ld_block}
     <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -349,12 +372,31 @@ def render_blog_index(posts: list[Post]) -> str:
         {list_html}
       </section>"""
 
+    blog_ld = {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "name": "net-pilgrim Blog",
+        "url": f"{SITE_URL}/blog/",
+        "publisher": {"@type": "Organization", "name": "net-pilgrim", "url": f"{SITE_URL}/"},
+        "blogPost": [
+            {
+                "@type": "BlogPosting",
+                "headline": p.title,
+                "datePublished": p.date,
+                "description": p.summary,
+                "url": f"{SITE_URL}/blog/{p.slug}/",
+            }
+            for p in posts
+        ],
+    }
+
     return page_shell(
         title="Blog — net-pilgrim",
         description="Engineering articles from net-pilgrim on telecommunications, legacy modernization, and open systems.",
-        canonical="https://net-pilgrim.github.io/blog/",
+        canonical=f"{SITE_URL}/blog/",
         prefix="../",
         body=body,
+        json_ld=blog_ld,
     )
 
 
@@ -382,14 +424,92 @@ def render_post_page(post: Post) -> str:
 
     needs_enhance = 'class="mermaid"' in post.body_html or 'class="language-' in post.body_html
     extra = f'\n    <script type="module" src="../../scripts/blog-enhance.js"></script>' if needs_enhance else ""
+    extra_head = f'\n    <meta property="article:published_time" content="{html.escape(post.date, quote=True)}" />'
+    for tag in post.tags:
+        extra_head += f'\n    <meta property="article:tag" content="{html.escape(tag, quote=True)}" />'
+
+    post_url = f"{SITE_URL}/blog/{post.slug}/"
+    post_ld = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": post.title,
+        "description": post.summary,
+        "datePublished": post.date,
+        "keywords": ", ".join(post.tags),
+        "mainEntityOfPage": post_url,
+        "url": post_url,
+        "image": OG_IMAGE,
+        "publisher": {"@type": "Organization", "name": "net-pilgrim", "url": f"{SITE_URL}/"},
+    }
 
     return page_shell(
         title=f"{post.title} — net-pilgrim",
         description=post.summary,
-        canonical=f"https://net-pilgrim.github.io/blog/{post.slug}/",
+        canonical=post_url,
         prefix="../../",
         body=body,
+        og_type="article",
+        extra_head=extra_head,
+        json_ld=post_ld,
         extra_scripts=extra,
+    )
+
+
+def render_robots() -> str:
+    return f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n"
+
+
+def render_sitemap(posts: list[Post]) -> str:
+    latest = posts[0].date if posts else datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    entries = [
+        (f"{SITE_URL}/", latest),
+        (f"{SITE_URL}/team/", latest),
+        (f"{SITE_URL}/blog/", latest),
+    ]
+    for post in posts:
+        entries.append((f"{SITE_URL}/blog/{post.slug}/", post.date))
+
+    urls = "\n".join(
+        f"  <url>\n    <loc>{html.escape(loc)}</loc>\n    <lastmod>{html.escape(lastmod)}</lastmod>\n  </url>"
+        for loc, lastmod in entries
+    )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{urls}\n"
+        "</urlset>\n"
+    )
+
+
+def render_rss(posts: list[Post]) -> str:
+    items = []
+    for post in posts:
+        link = f"{SITE_URL}/blog/{post.slug}/"
+        try:
+            dt = datetime.strptime(post.date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+            pub_date = format_datetime(dt)
+        except ValueError:
+            pub_date = ""
+        pub_tag = f"\n      <pubDate>{pub_date}</pubDate>" if pub_date else ""
+        items.append(
+            f"    <item>\n"
+            f"      <title>{html.escape(post.title)}</title>\n"
+            f"      <link>{html.escape(link)}</link>\n"
+            f"      <guid>{html.escape(link)}</guid>{pub_tag}\n"
+            f"      <description>{html.escape(post.summary)}</description>\n"
+            f"    </item>"
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0">\n'
+        "  <channel>\n"
+        "    <title>net-pilgrim Blog</title>\n"
+        f"    <link>{SITE_URL}/blog/</link>\n"
+        "    <description>Engineering articles from net-pilgrim on telecommunications, legacy modernization, and open systems.</description>\n"
+        "    <language>en</language>\n"
+        f"{chr(10).join(items)}\n"
+        "  </channel>\n"
+        "</rss>\n"
     )
 
 
@@ -456,6 +576,10 @@ def build(out_dir: Path = OUT_DIR) -> list[Post]:
         post_dir = blog_out / post.slug
         post_dir.mkdir(parents=True, exist_ok=True)
         (post_dir / "index.html").write_text(render_post_page(post), encoding="utf-8")
+
+    (blog_out / "feed.xml").write_text(render_rss(posts), encoding="utf-8")
+    (out_dir / "robots.txt").write_text(render_robots(), encoding="utf-8")
+    (out_dir / "sitemap.xml").write_text(render_sitemap(posts), encoding="utf-8")
 
     return posts
 
