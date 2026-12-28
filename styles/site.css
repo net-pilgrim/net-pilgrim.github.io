@@ -74,7 +74,7 @@ header p.lead {
   letter-spacing: 0.03em;
 }
 
-/* Sticky navbar & popovers (faithful to skeleton-ng demo) */
+/* Sticky navbar */
 .navbar-spacer {
   height: var(--s4);
 }
@@ -92,14 +92,10 @@ header p.lead {
   border-bottom: 1px solid var(--border);
 }
 
-.navbar-list,
-.popover-list {
+.navbar-list {
   list-style: none;
   margin: 0;
   padding: 0;
-}
-
-.navbar-list {
   display: flex;
   gap: var(--s2);
   align-items: center;
@@ -130,57 +126,10 @@ header p.lead {
 
 .navbar-link:hover,
 .navbar-link:focus-visible,
-.navbar-link--active,
-.navbar-link[aria-expanded="true"] {
+.navbar-link--active {
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 14%, var(--surface));
   box-shadow: inset 0 -2px 0 var(--accent);
-  opacity: 1;
-}
-
-.popover {
-  position: absolute;
-  top: calc(100% + 0.55rem);
-  left: 0;
-  min-width: 12.5rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 0.45rem;
-  display: none;
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--text) 10%, transparent);
-}
-
-.popover.open {
-  display: block;
-}
-
-.popover-list li {
-  margin-bottom: 0;
-}
-
-.popover-link {
-  display: block;
-  color: var(--muted);
-  text-decoration: none;
-  font-family: var(--sans);
-  font-size: 0.74rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 0.45rem 0.55rem;
-  border-radius: 4px;
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease,
-    box-shadow 0.15s ease;
-}
-
-.popover-link:hover,
-.popover-link:focus-visible {
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
-  box-shadow: inset 2px 0 0 var(--accent);
   opacity: 1;
 }
 
@@ -207,6 +156,25 @@ header p.lead {
   gap: var(--s2);
 }
 
+.projects-scroll {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--s2);
+  margin-top: var(--s3);
+  padding-bottom: var(--s2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.projects-scroll .project-card {
+  flex: 0 0 min(26rem, 85%);
+  scroll-snap-align: start;
+}
+
 .project-card {
   display: flex;
   flex-direction: column;
@@ -223,6 +191,7 @@ header p.lead {
 
 .project-meta {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: var(--s1);

@@ -94,21 +94,7 @@
             <a class="navbar-link" href="#overview">Overview</a>
           </li>
           <li class="navbar-item">
-            <a
-              class="navbar-link"
-              href="#projects"
-              data-popover="#projectsNavPopover"
-              aria-expanded="false"
-              aria-controls="projectsNavPopover"
-            >Projects</a>
-            <div id="projectsNavPopover" class="popover">
-              <ul class="popover-list">
-                <li><a class="popover-link" href="#project-micronaut-sip">micronaut-sip</a></li>
-                <li><a class="popover-link" href="#project-seagull">seagull</a></li>
-                <li><a class="popover-link" href="#project-x-svelte">x-svelte</a></li>
-                <li><a class="popover-link" href="#project-win32-svelte">win32-svelte</a></li>
-              </ul>
-            </div>
+            <a class="navbar-link" href="#projects">Projects</a>
           </li>
           <li class="navbar-item">
             <a class="navbar-link" href="#focus">Focus</a>
@@ -138,8 +124,8 @@
           testing alongside browser-native legacy application modernization.
         </p>
 
-        <div class="grid projects-grid">
-          <article id="project-micronaut-sip" class="col-6 project-card">
+        <div class="projects-scroll" tabindex="0" role="region" aria-label="Projects">
+          <article id="project-micronaut-sip" class="project-card">
             <div class="project-meta">
               <span>Java 25 · Micronaut · Netty</span>
               <span>AGPL-3.0</span>
@@ -166,7 +152,7 @@
             </div>
           </article>
 
-          <article id="project-seagull" class="col-6 project-card">
+          <article id="project-seagull" class="project-card">
             <div class="project-meta">
               <span>C++11 · C · CMake · OpenSSL</span>
               <span>GPL-2.0</span>
@@ -191,7 +177,7 @@
             </div>
           </article>
 
-          <article id="project-x-svelte" class="col-6 project-card">
+          <article id="project-x-svelte" class="project-card">
             <div class="project-meta">
               <span>TypeScript · Svelte 5 · Go</span>
               <span>AGPL-3.0</span>
@@ -217,7 +203,7 @@
             </div>
           </article>
 
-          <article id="project-win32-svelte" class="col-6 project-card">
+          <article id="project-win32-svelte" class="project-card">
             <div class="project-meta">
               <span>TypeScript · C/C++ · Svelte 5</span>
               <span>AGPL-3.0</span>
@@ -388,48 +374,5 @@
     </main>
 
     <script type="module" src="./scripts/theme-toggle.js"></script>
-    <script>
-      const popoverTriggers = document.querySelectorAll('[data-popover]');
-
-      function closePopovers(exceptId = '') {
-        document.querySelectorAll('.popover.open').forEach((el) => {
-          if (`#${el.id}` !== exceptId) el.classList.remove('open');
-        });
-        popoverTriggers.forEach((trigger) => {
-          if (trigger.getAttribute('data-popover') !== exceptId) {
-            trigger.setAttribute('aria-expanded', 'false');
-          }
-        });
-      }
-
-      popoverTriggers.forEach((trigger) => {
-        trigger.addEventListener('click', (event) => {
-          event.preventDefault();
-          const popoverId = trigger.getAttribute('data-popover');
-          const popover = document.querySelector(popoverId);
-          if (!popover) return;
-          const opening = !popover.classList.contains('open');
-          closePopovers(popoverId);
-          popover.classList.toggle('open', opening);
-          trigger.setAttribute('aria-expanded', opening ? 'true' : 'false');
-        });
-      });
-
-      document.querySelectorAll('.popover a').forEach((link) => {
-        link.addEventListener('click', () => closePopovers());
-      });
-
-      document.addEventListener('click', (event) => {
-        if (!event.target.closest('.navbar-item')) closePopovers();
-      });
-
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-          const active = document.querySelector('.navbar-link[aria-expanded="true"]');
-          closePopovers();
-          if (active) active.focus();
-        }
-      });
-    </script>
   </body>
 </html>

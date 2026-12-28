@@ -144,6 +144,8 @@ def main():
 
     site = ROOT / "_site"
     index_parser = check_page(site / "index.html")
+    assert not index_parser.popovers, f"Unexpected nav popovers on index.html: {index_parser.popovers}"
+    assert any(a.get("href") == "#projects" for a in index_parser.anchors), "Missing #projects nav link"
     assert any(a.get("href") == "./blog/" for a in index_parser.anchors), "Missing ./blog/ nav link"
     assert any(a.get("href") == "./team/" for a in index_parser.anchors), "Missing ./team/ nav link"
 
