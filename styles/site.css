@@ -171,7 +171,7 @@ header p.lead {
 }
 
 .projects-scroll .project-card {
-  flex: 0 0 calc((100% - var(--s2)) / 2);
+  flex: 0 0 calc((100% - var(--s2)) * 0.55);
   scroll-snap-align: start;
 }
 
