@@ -73,7 +73,7 @@ def check_page(path: Path) -> PageParser:
     assert parser.json_ld, f"{path}: missing JSON-LD structured data"
 
     for asset in parser.local_assets:
-        resolved = (path.parent / asset).resolve()
+        resolved = (path.parent / asset.split("?", 1)[0]).resolve()
         assert resolved.is_file(), f"{path}: missing local asset {asset} -> {resolved}"
 
     for target in parser.popovers:

@@ -167,11 +167,11 @@ header p.lead {
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x proximity;
   scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
+  scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent;
 }
 
 .projects-scroll .project-card {
-  flex: 0 0 min(26rem, 85%);
+  flex: 0 0 calc((100% - var(--s2)) / 2);
   scroll-snap-align: start;
 }
 
@@ -661,6 +661,10 @@ pre.mermaid svg {
     flex-wrap: wrap;
     gap: var(--s1) var(--s2);
     padding-block: var(--s1);
+  }
+
+  .projects-scroll .project-card {
+    flex-basis: 100%;
   }
 
   .project-card {
