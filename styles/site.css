@@ -63,8 +63,12 @@ body::before {
   max-width: 72rem;
 }
 
+p {
+  max-width: none;
+}
+
 header p.lead {
-  max-width: 66ch;
+  max-width: none;
   margin-bottom: 0;
 }
 
