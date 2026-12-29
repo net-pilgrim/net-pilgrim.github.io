@@ -323,11 +323,12 @@ def render_nav(prefix: str) -> str:
       <nav class="navbar" aria-label="Primary">
         <ul class="navbar-list">
           <li class="navbar-item"><a class="navbar-link" href="{prefix}">Overview</a></li>
+          <li class="navbar-item"><a class="navbar-link" href="{prefix}#about">About</a></li>
           <li class="navbar-item"><a class="navbar-link" href="{prefix}#projects">Projects</a></li>
           <li class="navbar-item"><a class="navbar-link" href="{prefix}#focus">Focus</a></li>
-          <li class="navbar-item"><a class="navbar-link" href="{prefix}#about">About</a></li>
           <li class="navbar-item"><a class="navbar-link" href="{prefix}#clients">Clients</a></li>
           <li class="navbar-item"><a class="navbar-link" href="{prefix}#ai-policy">AI policy</a></li>
+          <li class="navbar-item"><a class="navbar-link" href="{prefix}#contact">Contact</a></li>
           <li class="navbar-item"><a class="navbar-link navbar-link--active" href="{prefix}blog/" aria-current="page">Blog</a></li>
           <li class="navbar-item"><a class="navbar-link" href="{prefix}team/">Team</a></li>
         </ul>
